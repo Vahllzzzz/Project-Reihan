@@ -18,4 +18,20 @@ class RelasiController extends Controller
         $dosen = \App\Models\Dosen::with('mahasiswas')->get();
         return view('relasi.one-to-many', compact('dosen'));
     }
+
+    public function manyToMany()
+    {
+        $mahasiswas = Mahasiswa::with('hobis')->get();
+        return view('relasi.many-to-many', compact('mahasiswas'));
+    }
+
+    public function eloquent()
+    {
+        // ambil semua data mahasiswa beserta wali, dosen, dan hobinya
+        $mahasiswas = Mahasiswa::with('wali', 'dosen', 'hobis')->get();
+
+        // tampilkan data ke view
+        return view('relasi.eloquent', compact('mahasiswas'));
+    }
+
 }

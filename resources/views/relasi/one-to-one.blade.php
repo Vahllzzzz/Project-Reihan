@@ -17,7 +17,7 @@
                     <tr>
                         <td>{{ $mhs->nama }}</td>
                         <td>{{ $mhs->nim }}</td>
-                        <td>{{ $mhs->wali->nama ?? 'haha yatim' }}</td>
+                        <td>{{ $mhs->wali->nama ?? 'Tidak Ada' }}</td>
                     </tr>
                 @endforeach
             </tbody>

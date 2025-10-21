@@ -6,6 +6,8 @@ use App\Models\Biodatas;
 use App\Models\Pengguna;
 use App\Models\Wali;
 use App\Models\Mahasiswa;
+use App\Models\Dosen;
+use App\Models\Hobi;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\BiodatasController;
 use App\Http\Controllers\PenggunaController;
@@ -89,3 +91,14 @@ Route::get('/mahasiswa-ke-dosen', function () {
     $mahasiswa = Mahasiswa::with('dosen')->first();
     return "Mahasiswa {$mahasiswa->nama} memiliki dosen pembimbing bernama {$mahasiswa->dosen->nama}";
 });
+
+Route::get('many-to-many', [RelasiController::class, 'manyToMany']);
+
+Route::get('/hobi/bola', function () {
+    $hobi = Hobi::where('nama_hobi', 'Bermain Bola')->first();
+    foreach ($hobi->mahasiswas as $mhs) {
+        echo $mhs->nama . '<br>';
+    }
+});
+
+Route::get('eloquent', [RelasiController::class, 'eloquent']);
