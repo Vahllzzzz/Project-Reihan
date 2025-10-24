@@ -8,19 +8,39 @@ use App\Models\Wali;
 use App\Models\Mahasiswa;
 use App\Models\Dosen;
 use App\Models\Hobi;
+use App\Models\Barang;
+use App\Models\Pembeli;
+use App\Models\Transaksi;
 use App\Http\Controllers\PostsController;
 use App\Http\Controllers\BiodatasController;
 use App\Http\Controllers\PenggunaController;
 use App\Http\Controllers\RelasiController;
+use App\Http\Controllers\TeleponController;
+use App\Http\Controllers\KelasController;
+use App\Http\Controllers\MuridController;
+use App\Http\Controllers\BarangController;
+use App\Http\Controllers\PembeliController;
+use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Auth;
 
 Route::get('/', function () {
     return view('welcome');
 });
-
 Route::get('/about', function () {
     return 'ini adalah tes';
 });
+
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+});
+Route::get('/daftarcrud', function () {
+    return view('daftarcrud');
+});
+Route::get('/data', function () {
+    return view('data');
+});
+
 
 // $post = new post;
     // $post->title = "Menjadi diri yang disiplin";
@@ -55,6 +75,21 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 route::resource('post', PostsController::class);
 route::resource('biodata', BiodatasController::class);
 route::resource('pengguna', PenggunaController::class);
+route::resource('telepon', TeleponController::class);
+
+// route kelas & murid
+route::resource('murid', MuridController::class);
+route::resource('kelas', KelasController::class);
+
+// route barang
+route::resource('barang', BarangController::class);
+route::resource('pembeli', PembeliController::class);
+route::resource('transaksi', TransaksiController::class);
+
+
+
+
+
 
 // route::get('post.create', [PostsController::class, 'create']);
 // route::post('post.store', [PostsController::class, 'store']);

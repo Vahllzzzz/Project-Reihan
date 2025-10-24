@@ -1,0 +1,41 @@
+@extends('layouts.app')
+
+@section('content')
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">Show Data Transaksi</div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label>No</label>
+                        <input type="text" class="form-control" name="id" value="{{ $transaksi->id }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label>Tanggal Transaksi</label>
+                        <input type="text" class="form-control" name="tanggal_transaksi" value="{{ $transaksi->tanggal_transaksi }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label>Jumlah</label>
+                        <input type="number" class="form-control" name="jumlah" value="{{ $transaksi->jumlah }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label>Harga Total</label>
+                        <input type="number" class="form-control" name="total_harga" value="{{ $transaksi->total_harga }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label>Id Barang</label>
+                        <input type="text" class="form-control" name="id_barang" value="{{ $transaksi->barang->nama_barang }}" disabled>
+                    </div>
+                    <div class="mb-3">
+                        <label>Id Pembeli</label>
+                        <input type="text" class="form-control" name="id_pembeli" value="{{ $transaksi->pembeli->nama_pembeli }}" disabled>
+                    </div>
+                        <div class="mb-3">
+                        <a href="{{ route('transaksi.index') }}" class="btn btn-outline-primary">Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

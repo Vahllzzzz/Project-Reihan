@@ -12,7 +12,7 @@
                         @method('PUT')
                         <div class="mb-3">
                             <label>Nama</label>
-                            <input type="text" class="form-control" name="nama" value="{{ $penggunas->nama }}">
+                            <input type="text" class="form-control" name="nama" vaalue="{{ $penggunas->nama }}">
                             @error('nama')
                                 <div class="text-danger">{{ $message }}</div>
                             @enderror

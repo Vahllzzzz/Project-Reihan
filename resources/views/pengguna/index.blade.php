@@ -18,9 +18,9 @@
                     <table class="table">
                         <thead>
                             <tr>
-                            <th scope="col">No</th>
-                            <th scope="col">Nama</th>
-                            <th scope="col" >Action</th>
+                                <th>No</th>
+                                <th>Nama</th>
+                                <th class="text-center">Action</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -29,7 +29,7 @@
                             <tr>
                                 <td>{{ $no++ }}</td>
                                 <td>{{ $data->nama }}</td>
-                                <td>
+                                <td class="text-center">
                                     <a href="{{ route('pengguna.edit', $data->id) }}" class="btn btn-outline-success">Edit</a>
                                     <a href="{{ route('pengguna.show', $data->id) }}" class="btn btn-outline-warning">Show</a>
                                     <form action="{{ route('pengguna.destroy', $data->id) }}" method="POST" class="d-inline">

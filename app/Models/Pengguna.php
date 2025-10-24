@@ -6,6 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Pengguna extends Model
 {
+    //kolom yg dpt ditambahkan
     protected $table = 'penggunas';
-    protected $fillable = ['nama'];
+    protected $fillable = ['id', 'nama'];
+
+    //relasi one to one dengan telepon
+    public function telepons()
+    {
+        return $this->hasOne(Telepon::class);
+    }
 }
